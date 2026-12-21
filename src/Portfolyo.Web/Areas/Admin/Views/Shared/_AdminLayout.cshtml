@@ -1,0 +1,56 @@
+@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    var menu = new (string Controller, string Text)[]
+    {
+        ("Dashboard", "Özet"), ("Profile", "Profil / Hakkımda"), ("Experience", "Deneyimler"),
+        ("Education", "Eğitim"), ("Skill", "Yetenekler"), ("Hobby", "Hobiler"), ("Conference", "Konferanslar")
+    };
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>@(ViewData["PageTitle"] ?? ViewData["Title"]) - Yönetim</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="container-fluid">
+            <div class="row">
+                <aside class="col-md-3 col-lg-2 admin-side p-2">
+                    <a class="brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">CV Yönetimi</a>
+                    @foreach (var m in menu)
+                    {
+                        <a class="@(m.Controller == current ? "active" : "")" asp-area="Admin" asp-controller="@m.Controller" asp-action="Index">@m.Text</a>
+                    }
+                    <hr class="border-secondary" />
+                    <a href="/" target="_blank">Siteyi gör ↗</a>
+                    <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-link text-white-50 text-decoration-none px-3">Çıkış yap</button>
+                    </form>
+                </aside>
+                <main class="col-md-9 col-lg-10 p-4">
+                    @if (TempData["Message"] is string message)
+                    {
+                        <div class="alert alert-success">@message</div>
+                    }
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    }
+    else
+    {
+        @RenderBody()
+    }
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

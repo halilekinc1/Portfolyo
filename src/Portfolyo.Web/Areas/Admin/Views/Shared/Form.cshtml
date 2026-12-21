@@ -1,0 +1,52 @@
+@* Shared add/edit form for every CV section. Fields come from the entity's properties. *@
+@using System.ComponentModel.DataAnnotations
+@model IEntity
+@inject Microsoft.AspNetCore.Mvc.ModelBinding.IModelMetadataProvider MetadataProvider
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var isNew = Model.Id == 0;
+    // Stored as "PageTitle", not "Title": some entities have a Title field and the form helpers
+    // would otherwise pick up the page title from ViewData.
+    ViewData["PageTitle"] = Portfolyo.Web.Areas.Admin.SectionNames.For(controller) + (isNew ? " - Yeni" : " - Düzenle");
+    var fields = MetadataProvider.GetMetadataForType(Model.GetType()).Properties.Where(p => p.PropertyName != "Id").ToList();
+}
+
+<h1 class="h3 mb-3">@ViewData["PageTitle"]</h1>
+
+<div class="admin-card" style="max-width: 48rem">
+    <form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.Id)" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        @if (!isNew)
+        {
+            <input type="hidden" name="Id" value="@Model.Id" />
+        }
+        @foreach (var f in fields)
+        {
+            var name = f.PropertyName!;
+            var property = Model.GetType().GetProperty(name)!;
+            var maxLength = property.GetCustomAttributes(typeof(StringLengthAttribute), false)
+                .Cast<StringLengthAttribute>().FirstOrDefault()?.MaximumLength;
+            // Value taken from the record itself: Html.TextBox(name) alone would also look in
+            // ViewData, where "Title" is the page title.
+            var value = property.GetValue(Model);
+            <div class="mb-3">
+                <label class="form-label" for="@name">@f.GetDisplayName()</label>
+                @if (f.ModelType == typeof(int))
+                {
+                    @Html.TextBox(name, value, new { @class = "form-control", type = "number", style = "max-width: 8rem" })
+                }
+                else if (maxLength > 200)
+                {
+                    @Html.TextArea(name, value?.ToString(), 4, 0, new { @class = "form-control" })
+                }
+                else
+                {
+                    @Html.TextBox(name, value, new { @class = "form-control" })
+                }
+                @Html.ValidationMessage(name, null, new { @class = "text-danger small" })
+            </div>
+        }
+        <button type="submit" class="btn btn-accent">Kaydet</button>
+        <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

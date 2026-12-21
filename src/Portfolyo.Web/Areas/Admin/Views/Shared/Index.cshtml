@@ -1,0 +1,54 @@
+@* Shared list page for every CV section (Experience, Education, Skill, Hobby, Conference). *@
+@model IEnumerable<IEntity>
+@inject Microsoft.AspNetCore.Mvc.ModelBinding.IModelMetadataProvider MetadataProvider
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    ViewData["Title"] = Portfolyo.Web.Areas.Admin.SectionNames.For(controller);
+    var entityType = Model.GetType().GetGenericArguments()[0];
+    var columns = MetadataProvider.GetMetadataForType(entityType).Properties
+        .Where(p => p.PropertyName != "Id")
+        .ToList();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a class="btn btn-accent" asp-action="Create">+ Yeni ekle</a>
+</div>
+
+<div class="admin-card">
+    @if (!Model.Any())
+    {
+        <p class="text-muted mb-0">Henüz kayıt yok.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        @foreach (var c in columns) { <th>@c.GetDisplayName()</th> }
+                        <th class="text-end">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            @foreach (var c in columns)
+                            {
+                                var value = c.PropertyGetter!(item)?.ToString() ?? "";
+                                <td>@(value.Length > 80 ? value[..80] + "…" : value)</td>
+                            }
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Düzenle</a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Bu kayıt silinsin mi?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

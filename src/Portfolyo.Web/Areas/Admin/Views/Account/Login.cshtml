@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Giriş";
+}
+
+<div class="login-box">
+    <div class="admin-card">
+        <h1 class="h4 mb-3 text-center">Yönetim Girişi</h1>
+
+        @if (ViewBag.NotConfigured == true)
+        {
+            <div class="alert alert-warning small">
+                Yönetici hesabı ayarlanmamış. README'deki "Yönetici hesabı" adımlarını izleyin.
+            </div>
+        }
+        @if (ViewBag.Error is string error)
+        {
+            <div class="alert alert-danger small">@error</div>
+        }
+
+        <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+            <div class="mb-3">
+                <label class="form-label" for="username">Kullanıcı adı</label>
+                <input class="form-control" id="username" name="username" autocomplete="username" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Şifre</label>
+                <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn btn-accent w-100">Giriş yap</button>
+        </form>
+        <div class="text-center mt-3"><a href="/" class="small">← Siteye dön</a></div>
+    </div>
+</div>

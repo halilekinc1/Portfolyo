@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Özet";
+    var counts = ((string Name, string Controller, int Count)[])ViewBag.Counts;
+}
+
+<h1 class="h3 mb-3">Hoş geldin, @User.Identity?.Name</h1>
+
+<div class="row g-3">
+    @foreach (var c in counts)
+    {
+        <div class="col-sm-6 col-xl-4">
+            <a class="admin-card d-block text-decoration-none text-reset" asp-controller="@c.Controller" asp-action="Index">
+                <div class="text-muted">@c.Name</div>
+                <div class="fs-2 fw-bold">@c.Count</div>
+            </a>
+        </div>
+    }
+</div>

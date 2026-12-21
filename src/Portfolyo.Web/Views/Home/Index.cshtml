@@ -1,0 +1,138 @@
+﻿@model HomeViewModel
+@{
+    var p = Model.Profile;
+    ViewData["Title"] = string.IsNullOrWhiteSpace(p.Title) ? p.FullName : $"{p.FullName} - {p.Title}";
+    var nameParts = (p.FullName ?? "").Split(' ', 2);
+    var initials = string.Concat(nameParts.Where(x => x.Length > 0).Select(x => char.ToUpper(x[0])));
+}
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top side-nav" id="sideNav">
+    <a class="navbar-brand" href="#hakkimda">
+        <span class="d-block d-lg-none">@p.FullName</span>
+        <span class="d-none d-lg-block">
+            @if (!string.IsNullOrEmpty(p.PhotoPath))
+            {
+                <img class="profile-photo" src="@p.PhotoPath" alt="@p.FullName" />
+            }
+            else
+            {
+                <span class="profile-photo profile-initials">@initials</span>
+            }
+        </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Menüyü aç">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#hakkimda">Hakkımda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#deneyimler">Deneyimler</a></li>
+            <li class="nav-item"><a class="nav-link" href="#egitim">Eğitim</a></li>
+            <li class="nav-item"><a class="nav-link" href="#yetenekler">Yetenekler</a></li>
+            <li class="nav-item"><a class="nav-link" href="#hobiler">Hobiler</a></li>
+            <li class="nav-item"><a class="nav-link" href="#konferanslar">Konferanslar</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container-fluid p-0 page">
+    <section class="cv-section" id="hakkimda">
+        <div>
+            <h1 class="display-name">@p.FullName</h1>
+            <div class="subheading">
+                @p.Title
+                @if (!string.IsNullOrEmpty(p.Location)) { <span class="sep">·</span> @p.Location }
+                @if (!string.IsNullOrEmpty(p.Email)) { <span class="sep">·</span> <a href="mailto:@p.Email">@p.Email</a> }
+            </div>
+            <p class="lead about">@p.About</p>
+            <div class="links">
+                @if (!string.IsNullOrEmpty(p.GitHubUrl)) { <a class="btn btn-outline-accent" href="@p.GitHubUrl" target="_blank" rel="noopener">GitHub</a> }
+                @if (!string.IsNullOrEmpty(p.LinkedInUrl)) { <a class="btn btn-outline-accent" href="@p.LinkedInUrl" target="_blank" rel="noopener">LinkedIn</a> }
+            </div>
+        </div>
+    </section>
+
+    <section class="cv-section" id="deneyimler">
+        <div class="w-100">
+            <h2>Deneyimler</h2>
+            @foreach (var x in Model.Experiences)
+            {
+                <div class="item">
+                    <div class="item-main">
+                        <h3>@x.Title</h3>
+                        <div class="item-sub">@x.Company</div>
+                        <p>@x.Description</p>
+                    </div>
+                    <div class="item-date">@x.Period</div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="cv-section" id="egitim">
+        <div class="w-100">
+            <h2>Eğitim</h2>
+            @foreach (var x in Model.Educations)
+            {
+                <div class="item">
+                    <div class="item-main">
+                        <h3>@x.School</h3>
+                        <div class="item-sub">@x.Department</div>
+                        <p>@x.Description</p>
+                    </div>
+                    <div class="item-date">@x.Period</div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="cv-section" id="yetenekler">
+        <div class="w-100">
+            <h2>Yetenekler</h2>
+            <ul class="skill-list">
+                @foreach (var x in Model.Skills)
+                {
+                    <li>@x.Name</li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section class="cv-section" id="hobiler">
+        <div class="w-100">
+            <h2>Hobiler</h2>
+            @foreach (var x in Model.Hobbies)
+            {
+                <p class="hobby">@x.Description</p>
+            }
+        </div>
+    </section>
+
+    <section class="cv-section" id="konferanslar">
+        <div class="w-100">
+            <h2>Konferanslar</h2>
+            <ul class="conf-list">
+                @foreach (var x in Model.Conferences)
+                {
+                    <li><span>@x.Name</span> @if (!string.IsNullOrEmpty(x.Period)) { <span class="item-date">@x.Period</span> }</li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <footer class="cv-footer">
+        © @DateTime.Now.Year @p.FullName · <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Yönetim</a>
+    </footer>
+</div>
+
+@section Scripts {
+    <script>
+        // Close the mobile menu after a link is chosen.
+        document.querySelectorAll('#navLinks .nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+                var menu = document.getElementById('navLinks');
+                if (menu.classList.contains('show')) { bootstrap.Collapse.getOrCreateInstance(menu).hide(); }
+            });
+        });
+    </script>
+}

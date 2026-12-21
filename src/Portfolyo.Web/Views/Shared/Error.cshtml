@@ -1,0 +1,14 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<div class="container py-5">
+    <h1 class="h3">Bir hata oluştu</h1>
+    <p>İsteğiniz işlenirken bir sorun çıktı. Lütfen daha sonra tekrar deneyin.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="text-muted small">İstek no: <code>@Model.RequestId</code></p>
+    }
+    <a href="/">Ana sayfaya dön</a>
+</div>

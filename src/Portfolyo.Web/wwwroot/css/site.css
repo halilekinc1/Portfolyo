@@ -1,0 +1,119 @@
+:root {
+  --side: #1f2937;
+  --accent: #e8590c;
+  --accent-dark: #c2410c;
+  --text: #374151;
+  --muted: #6b7280;
+}
+
+body {
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  padding-top: 56px;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+h1, h2, h3 { color: #111827; font-weight: 700; }
+
+/* Side navigation (top bar on small screens) */
+.side-nav { background: var(--side); }
+.side-nav .navbar-brand { padding-left: 1rem; font-weight: 600; }
+.side-nav .nav-link { color: rgba(255, 255, 255, .7); font-weight: 600; letter-spacing: .05em; padding-left: 1rem; }
+.side-nav .nav-link:hover, .side-nav .nav-link.active { color: #fff; }
+
+.profile-photo {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  border: .5rem solid rgba(255, 255, 255, .2);
+  object-fit: cover;
+}
+
+.profile-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+@media (min-width: 992px) {
+  body { padding-top: 0; padding-left: 17rem; }
+  .side-nav {
+    flex-direction: column;
+    justify-content: center;
+    width: 17rem;
+    height: 100vh;
+    text-align: center;
+  }
+  .side-nav .navbar-brand { display: flex; margin: auto auto 0; padding: .5rem; }
+  .side-nav .navbar-collapse { flex-grow: 0; align-items: flex-start; width: 100%; margin-bottom: auto; }
+  .side-nav .navbar-nav { flex-direction: column; width: 100%; }
+  .side-nav .nav-link { display: block; padding: .5rem 0; text-transform: uppercase; }
+}
+
+/* Sections */
+.cv-section {
+  display: flex;
+  align-items: center;
+  padding: 4rem 1.5rem;
+  max-width: 75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+@media (min-width: 768px) {
+  .cv-section { min-height: 100vh; padding: 5rem 3rem; }
+}
+
+.cv-section h2 { font-size: 2.6rem; margin-bottom: 2.5rem; }
+
+.display-name { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.05; margin-bottom: .5rem; }
+.subheading { color: var(--muted); font-size: 1.15rem; font-weight: 500; margin-bottom: 2.5rem; }
+.subheading .sep { margin: 0 .4rem; }
+.about { max-width: 48rem; margin-bottom: 2rem; }
+
+.btn-outline-accent { border: 2px solid var(--accent); color: var(--accent); font-weight: 600; margin-right: .5rem; }
+.btn-outline-accent:hover { background: var(--accent); color: #fff; }
+
+.item { display: flex; flex-direction: column; gap: .25rem; margin-bottom: 3rem; }
+.item h3 { font-size: 1.5rem; margin-bottom: .1rem; }
+.item-sub { color: var(--muted); font-weight: 600; margin-bottom: .75rem; }
+.item-date { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+@media (min-width: 768px) {
+  .item { flex-direction: row; justify-content: space-between; gap: 2rem; }
+}
+
+.skill-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.skill-list li {
+  background: #fff4ed;
+  color: var(--accent-dark);
+  border: 1px solid #fed7aa;
+  border-radius: 999px;
+  padding: .4rem 1rem;
+  font-weight: 600;
+}
+
+.hobby { max-width: 48rem; }
+
+.conf-list { list-style: none; padding: 0; }
+.conf-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px dashed #e5e7eb; max-width: 48rem; }
+
+.cv-footer { padding: 2rem 1.5rem; color: var(--muted); font-size: .9rem; }
+.cv-footer a { color: var(--muted); }
+
+/* Admin */
+.admin-body { padding: 0; background: #f3f4f6; }
+.admin-side { background: var(--side); min-height: 100vh; }
+.admin-side a { color: rgba(255, 255, 255, .75); text-decoration: none; display: block; padding: .55rem 1rem; border-radius: .4rem; }
+.admin-side a:hover, .admin-side a.active { background: rgba(255, 255, 255, .1); color: #fff; }
+.admin-side .brand { color: #fff; font-weight: 700; font-size: 1.15rem; padding: 1rem; display: block; }
+.admin-card { background: #fff; border-radius: .6rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); padding: 1.5rem; }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.login-box { max-width: 24rem; margin: 10vh auto; }
+.admin-photo { width: 6rem; height: 6rem; border-radius: 50%; object-fit: cover; }
