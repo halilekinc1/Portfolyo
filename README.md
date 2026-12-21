@@ -1,5 +1,7 @@
 # Portfolyo – CV Site
 
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white) ![ASP.NET Core MVC](https://img.shields.io/badge/ASP.NET_Core-MVC-512BD4) ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white) ![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+
 A simple personal CV website with an admin panel, built with ASP.NET Core MVC (.NET 10) and SQLite.
 
 Visitors see a one-page CV: About, Experience, Education, Skills, Hobbies and Conferences.
@@ -8,6 +10,22 @@ The owner edits every section from a password-protected admin panel, including t
 The section layout follows a classic "CV site" course project; the code itself is written from scratch for current ASP.NET Core.
 
 > **Türkçe özet:** ASP.NET Core 10 ve SQLite ile yapılmış sade bir kişisel CV sitesi. Ziyaretçi tarafında Hakkımda, Deneyimler, Eğitim, Yetenekler, Hobiler ve Konferanslar bölümleri var; hepsi şifreli admin panelinden yönetiliyor. Kurulum ve yönetici hesabı adımları aşağıda.
+
+## Screenshots
+
+| CV page | On a phone |
+|---|---|
+| ![CV page](docs/screenshots/home.png) | ![Mobile view](docs/screenshots/mobile.png) |
+
+| Skills section | Admin dashboard |
+|---|---|
+| ![Skills section](docs/screenshots/skills.png) | ![Admin dashboard](docs/screenshots/admin-dashboard.png) |
+
+| Admin: editing a section |
+|---|
+| ![Admin list page](docs/screenshots/admin-list.png) |
+
+The screenshots show the placeholder content that the database is filled with on first run.
 
 ## Features
 
@@ -76,10 +94,6 @@ Quickest way: run `dotnet run --project src/Portfolyo.Web --no-launch-profile --
    On a server, use the environment variables `Admin__Username` and `Admin__PasswordHash` instead.
 
 3. Open http://localhost:5183/Admin and sign in. Login is refused while no admin account is set.
-
-## Screenshots
-
-Not added yet.
 
 ## License
 
